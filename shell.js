@@ -8,8 +8,19 @@ const protocol = 'borrow-shell-v1';
 const ua = navigator.userAgent;
 const isLine = /\bLine\//i.test(ua);
 const inApp = isLine || /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
-let device = pickDevice(new URLSearchParams(location.search));
+const liffId = '2013390584-NSkEvpHq';
+const query = new URLSearchParams(location.search);
+const isLiff = seenLiff(query.has('liff') || query.has('liff.state'));
+let device = pickDevice(query) || pickDevice(new URLSearchParams((query.get('liff.state') || '').replace(/^[^?]*\?/, '')));
 let cameraFrame = null;
+
+// LINE may drop ?liff=1 when it restores the original link. Remember it, or the page would reopen LIFF forever.
+function seenLiff(now) {
+  try {
+    if (now) sessionStorage.setItem('borrowLiff', '1');
+    return now || sessionStorage.getItem('borrowLiff') === '1';
+  } catch { return now; }
+}
 
 // Only the device number is forwarded, exactly like the existing QR links.
 function pickDevice(params) {
@@ -53,7 +64,8 @@ function openCamera(formWindow) {
 }
 
 function openExternal() {
-  if (isLine) location.href = pageLink('openExternalBrowser');
+  if (isLiff && window.liff?.isInClient?.()) window.liff.openWindow({url: pageLink(), external: true});
+  else if (isLine) location.href = pageLink('openExternalBrowser');
   else if (/Android/i.test(ua)) {
     location.href = pageLink().replace(/^https:/, 'intent:') +
       '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
@@ -70,21 +82,31 @@ window.addEventListener('message', event => {
   } else if (data.kind === 'close') closeCamera();
 });
 
-// LINE's in-app browser refuses the camera, so move to Chrome/Safari before any typing.
-// The parameter is LINE's documented switch; if it is ignored, the page loads here once, without looping.
-function leaveLine() {
-  const url = pageLink('openExternalBrowser');
-  location.replace(url);
-  document.getElementById('loadingText').textContent = 'กำลังเปิดใน Chrome หรือ Safari เพื่อใช้กล้อง';
-  document.getElementById('openOutside').href = url;
-  document.getElementById('stayHere').addEventListener('click', () => {
-    document.getElementById('outside').hidden = true;
-    startApp();
-  });
+// LINE's chat browser refuses the camera. A LIFF page runs inside LINE with its own camera permission,
+// so hand over to it before any typing. Buttons appear in case LINE does not switch by itself.
+function openLiff() {
+  const liffUrl = 'https://liff.line.me/' + liffId + (device ? '?type=' + device.type + '&id=' + device.id : '');
+  location.replace(liffUrl);
+  document.getElementById('loadingText').textContent = 'กำลังเปิดระบบยืมใน LINE';
+  document.getElementById('openLiff').href = liffUrl;
+  document.getElementById('openOutside').href = pageLink('openExternalBrowser');
   setTimeout(() => {
-    document.getElementById('loadingText').textContent = 'เปิดระบบยืมในเบราว์เซอร์แล้ว ถ้ายังไม่เปิดให้กดปุ่มด้านล่าง';
+    document.getElementById('loadingText').textContent = 'ถ้าระบบยังไม่เปิด ให้เลือกปุ่มด้านล่าง';
     document.getElementById('outside').hidden = false;
-  }, 2500);
+  }, 3500);
+}
+
+// liff.init also restores ?type=&id= from the LIFF link, which may reload this page once.
+// The borrow form must still open when LINE's SDK is unavailable or slow.
+function startInLiff() {
+  let started = false;
+  const start = () => { if (!started) { started = true; startApp(); } };
+  setTimeout(start, 8000);
+  const sdk = document.createElement('script');
+  sdk.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+  sdk.onerror = start;
+  sdk.onload = () => window.liff.init({liffId}).then(start, start);
+  document.head.append(sdk);
 }
 
 function startApp() {
@@ -107,5 +129,6 @@ function startApp() {
 }
 
 if (window.top !== window) document.getElementById('loadingText').textContent = 'กรุณาเปิดลิงก์นี้โดยตรง';
-else if (isLine && !new URLSearchParams(location.search).has('openExternalBrowser')) leaveLine();
+else if (isLiff) startInLiff();
+else if (isLine && !query.has('openExternalBrowser')) openLiff();
 else startApp();

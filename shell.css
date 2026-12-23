@@ -9,5 +9,5 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f8fc
 #loading a[hidden]{display:none}
 #outside{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
 #outside[hidden]{display:none}
-#loading #openOutside{padding:15px;border-radius:14px;background:#1d4ed8;color:#fff;font-weight:600;text-decoration:none}
-#stayHere{padding:13px;border:1px solid #b8c7e0;border-radius:14px;background:#fff;color:#1d4ed8;font:inherit;font-size:16px;cursor:pointer}
+#loading #openLiff{padding:15px;border-radius:14px;background:#1d4ed8;color:#fff;font-weight:600;text-decoration:none}
+#loading #openOutside{padding:13px;border:1px solid #b8c7e0;border-radius:14px;background:#fff;text-decoration:none}

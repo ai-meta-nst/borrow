@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; frame-src 'self' https://script.google.com https://*.googleusercontent.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.line-scdn.net; connect-src 'self' https://*.line.me https://*.line-scdn.net; frame-src 'self' https://script.google.com https://*.googleusercontent.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f6f8fc">
   <meta property="og:title" content="ระบบยืม-คืนอุปกรณ์ AI &amp; Metaverse">
@@ -11,16 +11,16 @@
   <title>ระบบยืม-คืนอุปกรณ์ AI &amp; Metaverse</title>
   <link rel="icon" href="./brand/center.jpg">
   <link rel="stylesheet" href="./brand/fonts.css">
-  <link rel="stylesheet" href="./shell.css?v=2">
-  <script defer src="./shell.js?v=2"></script>
+  <link rel="stylesheet" href="./shell.css?v=3">
+  <script defer src="./shell.js?v=3"></script>
 </head>
 <body>
   <div id="loading" role="status">
     <img src="./brand/center.jpg" alt="" width="72" height="72">
     <p id="loadingText">กำลังเปิดระบบยืม-คืนอุปกรณ์</p>
     <div id="outside" hidden>
-      <a id="openOutside">เปิดในเบราว์เซอร์</a>
-      <button id="stayHere" type="button">ดูต่อใน LINE (อาจใช้กล้องไม่ได้)</button>
+      <a id="openLiff">เปิดระบบยืมใน LINE</a>
+      <a id="openOutside">เปิดใน Chrome หรือ Safari</a>
     </div>
     <a id="direct" hidden>เปิดระบบเดิมโดยตรง</a>
   </div>
