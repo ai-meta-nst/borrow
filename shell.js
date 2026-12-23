@@ -82,6 +82,9 @@ if (window.top !== window) {
   app.id = 'appFrame';
   app.title = 'ระบบยืม-คืนอุปกรณ์';
   app.allow = 'fullscreen; clipboard-write; autoplay';
+  // Google answers 404 (/macros/u/1/...) when the browser has several Google accounts.
+  // Load the public form without Google cookies. Browsers without this feature ignore it.
+  app.credentialless = true;
   app.addEventListener('load', () => { document.getElementById('loading').hidden = true; });
   app.src = target.href;
   document.body.prepend(app);
