@@ -11,13 +11,17 @@
   <title>ระบบยืม-คืนอุปกรณ์ AI &amp; Metaverse</title>
   <link rel="icon" href="./brand/center.jpg">
   <link rel="stylesheet" href="./brand/fonts.css">
-  <link rel="stylesheet" href="./shell.css">
-  <script defer src="./shell.js"></script>
+  <link rel="stylesheet" href="./shell.css?v=2">
+  <script defer src="./shell.js?v=2"></script>
 </head>
 <body>
   <div id="loading" role="status">
     <img src="./brand/center.jpg" alt="" width="72" height="72">
     <p id="loadingText">กำลังเปิดระบบยืม-คืนอุปกรณ์</p>
+    <div id="outside" hidden>
+      <a id="openOutside">เปิดในเบราว์เซอร์</a>
+      <button id="stayHere" type="button">ดูต่อใน LINE (อาจใช้กล้องไม่ได้)</button>
+    </div>
     <a id="direct" hidden>เปิดระบบเดิมโดยตรง</a>
   </div>
   <noscript>กรุณาเปิดใช้ JavaScript เพื่อใช้ระบบยืม-คืน</noscript>

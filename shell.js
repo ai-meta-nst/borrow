@@ -70,9 +70,25 @@ window.addEventListener('message', event => {
   } else if (data.kind === 'close') closeCamera();
 });
 
-if (window.top !== window) {
-  document.getElementById('loadingText').textContent = 'กรุณาเปิดลิงก์นี้โดยตรง';
-} else {
+// LINE's in-app browser refuses the camera, so move to Chrome/Safari before any typing.
+// The parameter is LINE's documented switch; if it is ignored, the page loads here once, without looping.
+function leaveLine() {
+  const url = pageLink('openExternalBrowser');
+  location.replace(url);
+  document.getElementById('loadingText').textContent = 'กำลังเปิดใน Chrome หรือ Safari เพื่อใช้กล้อง';
+  document.getElementById('openOutside').href = url;
+  document.getElementById('stayHere').addEventListener('click', () => {
+    document.getElementById('outside').hidden = true;
+    startApp();
+  });
+  setTimeout(() => {
+    document.getElementById('loadingText').textContent = 'เปิดระบบยืมในเบราว์เซอร์แล้ว ถ้ายังไม่เปิดให้กดปุ่มด้านล่าง';
+    document.getElementById('outside').hidden = false;
+  }, 2500);
+}
+
+function startApp() {
+  document.getElementById('loadingText').textContent = 'กำลังเปิดระบบยืม-คืนอุปกรณ์';
   const target = new URL(appUrl);
   if (device) { target.searchParams.set('type', device.type); target.searchParams.set('id', device.id); }
   const direct = document.getElementById('direct');
@@ -89,3 +105,7 @@ if (window.top !== window) {
   app.src = target.href;
   document.body.prepend(app);
 }
+
+if (window.top !== window) document.getElementById('loadingText').textContent = 'กรุณาเปิดลิงก์นี้โดยตรง';
+else if (isLine && !new URLSearchParams(location.search).has('openExternalBrowser')) leaveLine();
+else startApp();
