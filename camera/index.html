@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>ยืนยันใบหน้าผู้ยืม | ระบบยืม-คืนอุปกรณ์</title>
+  <link rel="icon" href="./brand/center.jpg">
+  <link rel="preload" href="./brand/kanit-600-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/sarabun-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./brand/fonts.css">
+  <link rel="stylesheet" href="./camera.css">
+  <script defer src="./face-checks.js"></script>
+  <script defer src="./camera.js"></script>
+</head>
+<body data-state="connecting">
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo"><img src="./brand/center.jpg" alt="" width="56" height="56"></div>
+        <div>
+          <div class="brand-kicker" lang="en">AI &amp; METAVERSE<span> INNOVATION CENTER</span></div>
+          <div class="brand-text">ระบบยืม-คืนอุปกรณ์<span> (ศูนย์นวัตกรรมปัญญาประดิษฐ์ V10)</span></div>
+        </div>
+      </div>
+      <button id="cancel" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        <span id="cancelLabel">ยกเลิก</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="pageTitle">
+      <div class="panel-head">
+        <h1 id="pageTitle">
+          <span class="face-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 32 32">
+              <path d="M10 3H6a3 3 0 0 0-3 3v4m19-7h4a3 3 0 0 1 3 3v4M3 22v4a3 3 0 0 0 3 3h4m19-7v4a3 3 0 0 1-3 3h-4M11 12v2m10-2v2m-10 6q5 5 10 0"/>
+            </svg>
+          </span>
+          ยืนยันใบหน้าผู้ยืม
+        </h1>
+        <ol aria-label="ขั้นตอนยืนยันใบหน้า">
+          <li id="turn"><span>1</span>หันซ้ายเล็กน้อย</li>
+          <li id="smile"><span>2</span>มองตรงแล้วยิ้ม</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="view" id="view">
+          <video id="camera" autoplay playsinline muted aria-label="ภาพจากกล้องของคุณ"></video>
+          <div class="guide" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div id="motion" aria-hidden="true">
+            <svg class="turn-cue" viewBox="0 0 48 48"><path d="M23 13 12 24l11 11M36 13 25 24l11 11"/></svg>
+            <svg class="smile-cue" viewBox="0 0 48 48"><path d="M16 16v3m16-3v3m-19 7q11 15 22 0"/></svg>
+          </div>
+          <svg id="checkmark" viewBox="0 0 112 112" aria-hidden="true">
+            <circle cx="56" cy="56" r="50" fill="currentColor" fill-opacity=".12" stroke-width="2"/>
+            <circle cx="56" cy="56" r="40" fill="currentColor" fill-opacity=".15" stroke="none"/>
+            <path d="m34 56 15 15 30-32" stroke-width="7"/>
+          </svg>
+          <svg id="placeholder" viewBox="0 0 200 184" aria-hidden="true" fill="none">
+            <defs>
+              <linearGradient id="body" x2=".95" y2="1">
+                <stop stop-color="#e3f7ff"/><stop offset=".45" stop-color="#82b4ff"/><stop offset="1" stop-color="#8775ff"/>
+              </linearGradient>
+              <linearGradient id="rim" x1=".15" y1=".2" x2=".8" y2=".9">
+                <stop stop-color="#f4ffff"/><stop offset=".55" stop-color="#8edeff"/><stop offset="1" stop-color="#9694ff"/>
+              </linearGradient>
+              <radialGradient id="glass" cx=".35" cy=".22" r=".87">
+                <stop stop-color="#38bdf8"/><stop offset=".4" stop-color="#2752bc"/><stop offset=".78" stop-color="#152759"/><stop offset="1" stop-color="#6953cd"/>
+              </radialGradient>
+              <linearGradient id="amber" x2=".7" y2="1">
+                <stop stop-color="#ffe69b"/><stop offset="1" stop-color="#ffb348"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#9ac5ff">
+              <circle cx="100" cy="92" r="87" stroke-dasharray="1 6" stroke-width="2" opacity=".36"/>
+              <circle cx="100" cy="92" r="73" fill="#6895ff" fill-opacity=".09" stroke-opacity=".22"/>
+              <circle cx="100" cy="92" r="60" fill="#7faaff" fill-opacity=".09" stroke-opacity=".24"/>
+            </g>
+            <path d="M55 69h17l7-11q2-4 8-4h26q6 0 8 4l7 11h17a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H55a12 12 0 0 1-12-12V81a12 12 0 0 1 12-12" fill="#3459b1"/>
+            <path d="M55 64h17l7-11q2-4 8-4h26q6 0 8 4l7 11h17a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H55a12 12 0 0 1-12-12V76a12 12 0 0 1 12-12" fill="url(#body)" stroke="url(#rim)" stroke-width="2"/>
+            <path d="M44 85h112v21H44z" fill="#376ada" opacity=".22"/>
+            <rect x="53" y="58" width="15" height="6" rx="3" fill="#badcff"/>
+            <rect x="131" y="72" width="16" height="7" rx="3" fill="#30499a"/>
+            <rect x="133" y="73.5" width="12" height="4" rx="2" fill="#c6ffff"/>
+            <circle cx="100" cy="93" r="33" fill="#243476" stroke="url(#rim)" stroke-width="5"/>
+            <circle cx="100" cy="93" r="25" fill="url(#glass)" stroke="#101d4c" stroke-width="3"/>
+            <circle cx="100" cy="93" r="13" fill="#0c1e50"/>
+            <circle cx="93" cy="85" r="6" fill="white" opacity=".85"/>
+            <circle cx="107" cy="101" r="3" fill="#65eaff" opacity=".75"/>
+            <path d="M81 91q1-12 13-16" stroke="#fff" opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="lock">
+              <circle cx="145" cy="123" r="23" fill="url(#amber)" stroke="#1d3062" stroke-width="4"/>
+              <rect x="135" y="120" width="20" height="14" rx="3.5" fill="#542c06"/>
+              <path d="M139 122v-5a6 6 0 1 1 12 0v5" stroke="#542c06" stroke-width="3.5"/>
+              <path d="M145 126v3" stroke="#ffdb80" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="status"><i aria-hidden="true"></i><span id="cameraStateText">กำลังเชื่อมต่อ</span></span>
+        </div>
+        <div class="instructions">
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <h2 id="title">กำลังเชื่อมต่อกับฟอร์มยืม</h2>
+            <p id="hint">เปิดแท็บฟอร์มยืมค้างไว้จนกว่าจะถ่ายภาพเสร็จ</p>
+          </div>
+          <button id="voice" type="button" aria-pressed="true" aria-label="เสียงแนะนำภาษาไทย" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+              <path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+              <path class="sound-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+            <span id="voiceLabel">ปิดเสียงแนะนำ</span>
+          </button>
+          <p id="voiceNote" role="status" hidden></p>
+          <button id="retry" type="button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h3l1.5-2h7L17 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/>
+              <circle cx="12" cy="12.5" r="4"/>
+            </svg>เปิดกล้องอีกครั้ง
+          </button>
+          <div id="external" hidden>
+            <button id="openExternal" type="button">เปิดในเบราว์เซอร์</button>
+            <button id="copyLink" type="button">คัดลอกลิงก์</button>
+            <p>ถ้ากดแล้วไม่เปิด ให้แตะเมนู ⋯ ของแอป แล้วเลือกเปิดในเบราว์เซอร์</p>
+          </div>
+          <details id="help" hidden>
+            <summary>ยังเปิดกล้องไม่ได้ใช่ไหม</summary>
+            <p>ตรวจว่าเบราว์เซอร์มีสิทธิ์ใช้กล้องในการตั้งค่าของเครื่อง แล้วเปิดฟอร์มยืมใน Chrome หรือ Safari โดยตรง</p>
+          </details>
+        </div>
+      </div>
+      <footer>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 3.5 5.6v6.1C3.5 16.5 7 20 12 22c5-2 8.5-5.5 8.5-10.3V5.6Z"/>
+          <path d="m8 12 2.7 2.6L16 9"/>
+        </svg>
+        <span>ตรวจใบหน้าบนเครื่องนี้ <span>ส่งเฉพาะภาพที่ผ่านการตรวจไปยังฟอร์มยืม</span></span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
