@@ -1,0 +1,9 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f8fc;color:#24324a;font-family:Sarabun,system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f8fc}
+#cameraFrame{z-index:2}
+#loading{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f6f8fc;text-align:center;font-size:18px}
+#loading[hidden]{display:none}
+#loading img{border-radius:18px}
+#loading p{margin:0}
+#loading a{color:#1d4ed8;padding:12px}
+#loading a[hidden]{display:none}
