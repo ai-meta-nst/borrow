@@ -1,49 +1,60 @@
-html,body{margin:0;height:100%;overflow:hidden;background:#e6ecfd;color:#24324a;font-family:Sarabun,system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#050818;color:#24324a;font-family:Sarabun,system-ui,sans-serif}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f8fc}
 #cameraFrame{z-index:2}
-/* Same pale blue-violet grid as the borrow page, so the two screens blend into each other. */
-#loading{position:fixed;inset:0;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:24px;overflow:auto;text-align:center;
-  background:linear-gradient(rgba(59,91,190,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(59,91,190,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(135deg,#e2edfe,#e8e2fc)}
-/* The page sets [hidden] when the form is ready: fade out instead of a hard cut. */
-#loading[hidden]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s .35s}
-#loading[hidden] *,#loading[hidden] *::before,#loading[hidden] *::after{animation-play-state:paused}
-/* --s is the badge diameter; the glow and both orbits scale with it. */
-.mark{--s:clamp(168px,min(52vw,30vh),232px);position:relative;flex:none;width:var(--s);height:var(--s);margin:calc(var(--s)*.27) 0;animation:arrive .8s cubic-bezier(.2,.9,.3,1) both}
-.mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2563eb,#22d3ee,#14b8a6,#8b5cf6,#d946ef,#2563eb);animation:turn 4s linear infinite}
+#loading{position:fixed;inset:0;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:24px;overflow:hidden auto;text-align:center;color:#fff;background:#050818}
+/* The page sets [hidden] when the form is ready: fly through the badge into the borrow page. */
+#loading[hidden]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease-in,visibility 0s .55s}
+#loading.gone{display:none}
+#loading>*{position:relative}
+#loading>.scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;--y:38%;
+  background:radial-gradient(circle at 50% var(--y),#1a2f8f 0,#101a56 24%,rgba(9,14,46,.6) 52%,transparent 74%),linear-gradient(#050818,#0b0a2c)}
+.scene *{position:absolute}
+#stars{inset:0;width:100%;height:100%}
+.rays{left:50%;top:var(--y);width:1100px;height:1100px;margin:-550px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(56,189,248,.34) 0 3deg,transparent 9deg 17deg,rgba(139,92,246,.3) 21deg 23deg,transparent 30deg 45deg);
+  -webkit-mask:radial-gradient(closest-side,#000 12%,transparent 88%);mask:radial-gradient(closest-side,#000 12%,transparent 88%);animation:turn 36s linear infinite}
+/* --s is the badge diameter; glow, waves and orbits scale with it. */
+.mark{--s:clamp(168px,min(54vw,31vh),260px);flex:none;width:var(--s);height:var(--s);margin:calc(var(--s)*.27) 0;animation:arrive .6s cubic-bezier(.16,1.2,.3,1) backwards;transition:transform .55s ease-in}
+#loading[hidden] .mark{transform:scale(2.6)}
+.mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2563eb,#22d3ee,#5eead4,#8b5cf6,#e879f9,#2563eb);animation:turn 2.6s linear infinite}
 .mark i{position:absolute;border-radius:50%}
-.halo{inset:-24%;background:radial-gradient(closest-side,rgba(56,130,255,.75) 55%,rgba(139,92,246,.38) 74%,rgba(139,92,246,0));animation:glow 2.8s ease-in-out infinite}
-.orbit{border:1.5px solid rgba(37,99,235,.2);animation:turn 9s linear infinite}
-.inner{inset:-12%;border-top-color:#22d3ee;border-right-color:rgba(34,211,238,.55)}
-.outer{inset:-25%;border-bottom-color:#8b5cf6;border-left-color:rgba(139,92,246,.55);animation-duration:14s;animation-direction:reverse}
-/* Satellites sit on the 45 degree points of each orbit. */
-.orbit::before,.orbit::after{content:"";position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:50%;left:85.36%;top:14.64%;background:#06b6d4;box-shadow:0 0 0 4px rgba(34,211,238,.25),0 0 16px 3px rgba(34,211,238,.8)}
-.orbit::after{width:7px;height:7px;margin:-3.5px;left:14.64%;top:85.36%;background:#2563eb;box-shadow:0 0 10px 2px rgba(37,99,235,.7)}
-.outer::before{background:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.22),0 0 16px 3px rgba(139,92,246,.75)}
-.outer::after{background:#14b8a6;box-shadow:0 0 10px 2px rgba(20,184,166,.75)}
+.halo{inset:-34%;background:radial-gradient(closest-side,rgba(80,170,255,.95) 52%,rgba(124,92,255,.5) 68%,rgba(139,92,246,0));animation:glow 2.2s ease-in-out infinite}
+.wave{inset:0;border:3px solid #67e8f9;opacity:0;animation:burst 2.4s ease-out .5s infinite}
+.late{border-color:#c4b5fd;animation-delay:1.7s}
+/* Tilted orbits, like a gyroscope around the badge. */
+.orbit{border:2px solid rgba(103,232,249,.28)}
+.inner{inset:-16%;border-top-color:#67e8f9;border-right-color:rgba(103,232,249,.7);animation:gyroA 5s linear infinite}
+.outer{inset:-25%;border-bottom-color:#c4b5fd;border-left-color:rgba(196,181,253,.75);animation:gyroB 7s linear infinite}
+.orbit::before,.orbit::after{content:"";position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;left:85.36%;top:14.64%;background:#fff;box-shadow:0 0 12px 4px #22d3ee,0 0 34px 10px rgba(34,211,238,.6)}
+.orbit::after{width:9px;height:9px;margin:-4.5px;left:14.64%;top:85.36%}
+.outer::before,.outer::after{box-shadow:0 0 12px 4px #a78bfa,0 0 34px 10px rgba(167,139,250,.6)}
 .mark span{position:absolute;inset:5px;overflow:hidden;border-radius:50%;background:#000}
 /* The badge fills only the middle of the square photo; enlarge it to the edge of the ring. */
 .mark img{position:absolute;left:50%;top:50%;width:calc(var(--s)*1.35);height:auto;transform:translate(-50%,-50%)}
-/* A band of light crosses the badge now and then. */
-.mark span::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);animation:shine 3.6s ease-in-out infinite}
-h1{margin:12px 0 0;font:600 clamp(25px,6.4vw,32px)/1.35 Kanit,Sarabun,sans-serif;color:#16213a}
+.mark span::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);animation:shine 2.8s ease-in-out infinite}
+h1{margin:12px 0 0;font:600 clamp(28px,7.4vw,40px)/1.35 Kanit,Sarabun,sans-serif;color:#fff;text-shadow:0 0 26px rgba(56,189,248,.85),0 2px 10px #050818;animation:rise .5s .12s ease-out backwards}
 #loading p{margin:0}
-#loading .center{margin-top:4px;font:500 14px/1.6 Kanit,sans-serif;color:#1d4ed8}
-.bar{position:relative;flex:none;width:min(220px,60vw);height:5px;margin:30px 0 14px;overflow:hidden;border-radius:9px;background:rgba(37,99,235,.14)}
-.bar::before{content:"";position:absolute;inset:0;width:45%;border-radius:9px;background:linear-gradient(90deg,#2563eb,#14b8a6);animation:slide 1.5s ease-in-out infinite}
-#loadingText{font-size:17px;line-height:1.6;color:#46546e}
-#loading a{color:#1d4ed8;padding:12px}
+#loading .center{margin-top:4px;font:500 15px/1.6 Kanit,sans-serif;color:#8be9fb;text-shadow:0 0 10px #050818;animation:rise .5s .22s ease-out backwards}
+.bar{flex:none;width:min(250px,66vw);height:6px;margin:28px 0 14px;border-radius:9px;background:rgba(148,197,255,.24);overflow:hidden}
+.bar::before{content:"";position:absolute;inset:0;width:45%;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#67e8f9,#fff);animation:slide 1.2s ease-in-out infinite}
+#loadingText{font-size:17px;line-height:1.6;color:#dbe7ff;text-shadow:0 0 8px #050818,0 0 14px #050818}
+#loading a{color:#bfe3ff;padding:12px}
 #loading a[hidden]{display:none}
 #outside{display:flex;flex-direction:column;gap:10px;width:min(100%,340px);margin-top:18px}
 #outside[hidden]{display:none}
-#loading #openLiff{padding:15px;border-radius:14px;background:#1d4ed8;color:#fff;font-weight:600;text-decoration:none}
-#loading #openOutside{padding:13px;border:1px solid #a9bae0;border-radius:14px;background:#fff;text-decoration:none}
-#loading a:focus-visible{outline:3px solid #14b8a6;outline-offset:3px}
+#loading #openLiff{padding:15px;border-radius:14px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 0 26px rgba(56,130,255,.6)}
+#loading #openOutside{padding:13px;border:1px solid #6f8fd6;border-radius:14px;background:#0d1645;color:#e4eeff;text-decoration:none}
+#loading a:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
 /* Nothing is loading any more once the buttons are offered. */
 #loading:has(#outside:not([hidden])) .bar{visibility:hidden;height:0;margin:14px 0 0}
 @keyframes turn{to{transform:rotate(1turn)}}
-@keyframes arrive{from{opacity:0;transform:scale(.72)}}
-@keyframes glow{50%{transform:scale(1.09);opacity:.72}}
-@keyframes shine{0%,45%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes arrive{from{opacity:0;transform:scale(.15) rotate(-50deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.7}}
+@keyframes burst{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.5);opacity:0}}
+@keyframes gyroA{from{transform:rotateZ(20deg) rotateX(58deg) rotateZ(0)}to{transform:rotateZ(20deg) rotateX(58deg) rotateZ(1turn)}}
+@keyframes gyroB{from{transform:rotateZ(-28deg) rotateX(62deg) rotateZ(1turn)}to{transform:rotateZ(-28deg) rotateX(62deg) rotateZ(0)}}
+@keyframes shine{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(230%)}}
-@media (max-height:480px){.mark{--s:104px}h1{margin-top:0}.bar{margin:16px 0 8px}}
-@media (prefers-reduced-motion:reduce){.mark,.mark::before,.mark i,.mark span::after{animation:none}.mark span::after{display:none}.bar::before{animation-duration:4s}#loading[hidden]{transition:none}}
+@media (max-height:480px){.mark{--s:104px}h1{margin-top:0;font-size:26px}.bar{margin:14px 0 8px}}
+@media (prefers-reduced-motion:reduce){#loading *,#loading *::before,#loading *::after{animation:none!important;transition:none!important}.wave,.mark span::after{display:none}#loading[hidden]{transition:none}#loading[hidden] .mark{transform:none}.bar::before{width:100%;opacity:.6}}
