@@ -1,13 +1,33 @@
-html,body{margin:0;height:100%;overflow:hidden;background:#f6f8fc;color:#24324a;font-family:Sarabun,system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#e6ecfd;color:#24324a;font-family:Sarabun,system-ui,sans-serif}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f8fc}
 #cameraFrame{z-index:2}
-#loading{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f6f8fc;text-align:center;font-size:18px}
-#loading[hidden]{display:none}
-#loading img{border-radius:18px}
+/* Same pale blue-violet grid as the borrow page, so the two screens blend into each other. */
+#loading{position:fixed;inset:0;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto;text-align:center;
+  background:linear-gradient(rgba(59,91,190,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(59,91,190,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(135deg,#e2edfe,#e8e2fc)}
+/* The page sets [hidden] when the form is ready: fade out instead of a hard cut. */
+#loading[hidden]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s .35s}
+#loading[hidden] *,#loading[hidden] *::before{animation-play-state:paused}
+.mark{position:relative;flex:none;width:136px;height:136px}
+.mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2563eb,#14b8a6,#8b5cf6,#2563eb);animation:turn 3.2s linear infinite}
+.mark span{position:absolute;inset:4px;overflow:hidden;border-radius:50%;background:#000}
+/* The badge fills only the middle of the square photo; enlarge it to the edge of the ring. */
+.mark img{position:absolute;left:50%;top:50%;width:182px;height:auto;transform:translate(-50%,-50%)}
+h1{margin:26px 0 0;font:600 clamp(25px,6.4vw,32px)/1.35 Kanit,Sarabun,sans-serif;color:#16213a}
 #loading p{margin:0}
+#loading .center{margin-top:4px;font:500 14px/1.6 Kanit,sans-serif;color:#1d4ed8}
+.bar{position:relative;flex:none;width:min(220px,60vw);height:5px;margin:30px 0 14px;overflow:hidden;border-radius:9px;background:rgba(37,99,235,.14)}
+.bar::before{content:"";position:absolute;inset:0;width:45%;border-radius:9px;background:linear-gradient(90deg,#2563eb,#14b8a6);animation:slide 1.5s ease-in-out infinite}
+#loadingText{font-size:17px;line-height:1.6;color:#46546e}
 #loading a{color:#1d4ed8;padding:12px}
 #loading a[hidden]{display:none}
-#outside{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+#outside{display:flex;flex-direction:column;gap:10px;width:min(100%,340px);margin-top:18px}
 #outside[hidden]{display:none}
 #loading #openLiff{padding:15px;border-radius:14px;background:#1d4ed8;color:#fff;font-weight:600;text-decoration:none}
-#loading #openOutside{padding:13px;border:1px solid #b8c7e0;border-radius:14px;background:#fff;text-decoration:none}
+#loading #openOutside{padding:13px;border:1px solid #a9bae0;border-radius:14px;background:#fff;text-decoration:none}
+#loading a:focus-visible{outline:3px solid #14b8a6;outline-offset:3px}
+/* Nothing is loading any more once the buttons are offered. */
+#loading:has(#outside:not([hidden])) .bar{visibility:hidden;height:0;margin:14px 0 0}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(230%)}}
+@media (max-height:480px){.mark{width:96px;height:96px}.mark img{width:127px}h1{margin-top:14px}.bar{margin:16px 0 8px}}
+@media (prefers-reduced-motion:reduce){.mark::before{animation:none}.bar::before{animation-duration:4s}#loading[hidden]{transition:none}}

@@ -110,7 +110,7 @@ function startInLiff() {
 }
 
 function startApp() {
-  document.getElementById('loadingText').textContent = 'กำลังเปิดระบบยืม-คืนอุปกรณ์';
+  document.getElementById('loadingText').textContent = 'กำลังเปิด กรุณารอสักครู่';
   const target = new URL(appUrl);
   if (device) { target.searchParams.set('type', device.type); target.searchParams.set('id', device.id); }
   const direct = document.getElementById('direct');
